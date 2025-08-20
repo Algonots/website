@@ -13,15 +13,15 @@ const FooterSection = () => {
       transition={{ duration: 1 }}
       viewport={{ once: true }}
     >
-      <div className=" mx-auto flex flex-col items-end justify-between  h-full">
+      <div className=" mx-auto flex flex-col items-center md:items-end justify-between  h-full">
         <motion.div
-          className="text-right mb-16"
+          className="text-center md:text-right mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
           viewport={{ once: true }}
         >
-          <p className="text-sm md:text-base text-gray-400 mb-4">
+          <p className="text-xl md:text-2xl text-gray-400 mb-4">
             WE WOULD LOVE TO
             <br />
             HEAR MORE FROM YOU
@@ -44,11 +44,12 @@ const FooterSection = () => {
                         src="/logo-black-nobg.png"
                         alt="Algonots Logo"
                         width={500}
-                        height={500}
-                        className="mx-auto -mt-12 brightness-100 invert-100"
+                        height={900}
+                        className="mx-auto object-cover  brightness-100 invert-100"
                       />
         </motion.div>
       </div>
+      <div className='absolute bottom-0 mb-4'>©Algonots {new Date().getFullYear()} </div>
     </motion.footer>
   )
 }
