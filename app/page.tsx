@@ -154,9 +154,9 @@ export default function HomePage() {
             opacity: imageOpacity,
           }}
         >
-          <div className="w-full max-w-4xl mx-4 aspect-video bg-gray-800 rounded-lg flex items-center justify-center">
+          <div className="w-full max-w-4xl aspect-video flex items-center justify-center">
             <video
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover rounded-md"
               autoPlay
               loop
               muted

@@ -2,6 +2,7 @@
 import React from 'react'
 import { motion } from 'motion/react'
 import { Button } from '../ui/button'
+import Image from 'next/image'
 
 const FooterSection = () => {
   return (
@@ -34,17 +35,18 @@ const FooterSection = () => {
         </motion.div>
 
         <motion.div
-          className="mb-5 text-center w-full"
+          className="mb-5 text-center w-full overflow-hidden"
           initial={{ opacity: 1, scale: 1, y: 500 }}
           animate={{ opacity: 1, scale: 1, y: 100 }}
           transition={{ duration: 1, delay: 0.4 }}
         >
-          <h1
-            className="w-full text-center font-black tracking-tight leading-none"
-            style={{ fontSize: "clamp(3rem, 17vw, 17rem)" }}
-          >
-            ALGONOTS
-          </h1>
+        <Image
+                        src="/logo-black-nobg.png"
+                        alt="Algonots Logo"
+                        width={500}
+                        height={500}
+                        className="mx-auto -mt-12 brightness-100 invert-100"
+                      />
         </motion.div>
       </div>
     </motion.footer>
