@@ -117,7 +117,7 @@ export default function HomePage() {
                 viewport={{ once: true }}
               >
                 <p>
-                  We're building Algonots first Decentralized
+                  We&apos;re building Algonots first Decentralized
 
                   and that combines... to the ecosystem
 
