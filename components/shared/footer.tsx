@@ -6,48 +6,48 @@ import { Button } from '../ui/button'
 const FooterSection = () => {
   return (
     <motion.footer
-        className="bg-black text-white px-4 py-16 md:py-24 relative h-[80vh]"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 1 }}
-        viewport={{ once: true }}
-      >
-        <div className=" mx-auto ">
-          <motion.div
-            className="text-right mb-16"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            viewport={{ once: true }}
+      className="bg-black text-white px-4 py-16 md:py-24 relative h-[80vh]"
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      transition={{ duration: 1 }}
+      viewport={{ once: true }}
+    >
+      <div className=" mx-auto flex flex-col items-end justify-between  h-full">
+        <motion.div
+          className="text-right mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          viewport={{ once: true }}
+        >
+          <p className="text-sm md:text-base text-gray-400 mb-4">
+            WE WOULD LOVE TO
+            <br />
+            HEAR MORE FROM YOU
+          </p>
+          <Button
+            variant="outline"
+            className="bg-transparent border-white text-white hover:bg-white hover:text-black transition-all duration-200 ease-in-out"
           >
-            <p className="text-sm md:text-base text-gray-400 mb-4">
-              WE WOULD LOVE TO
-              <br />
-              HEAR MORE FROM YOU
-            </p>
-            <Button
-              variant="outline"
-              className="bg-transparent border-white text-white hover:bg-white hover:text-black transition-all duration-200 ease-in-out"
-            >
-              GET IN TOUCH
-            </Button>
-          </motion.div>
+            GET IN TOUCH
+          </Button>
+        </motion.div>
 
-          <motion.div
-              className="mb-5 text-center w-full"
-              initial={{ opacity: 1, scale: 1, y: 500 }}
-              animate={{ opacity: 1, scale: 1, y: 100}}
-              transition={{ duration: 1, delay: 0.4 }}
-            >
-              <h1
-                className="w-full text-center font-black tracking-tight leading-none"
-                style={{ fontSize: "clamp(3rem, 17vw, 17rem)" }}
-              >
-                ALGONOTS
-              </h1>
-            </motion.div>
-        </div>
-      </motion.footer>
+        <motion.div
+          className="mb-5 text-center w-full"
+          initial={{ opacity: 1, scale: 1, y: 500 }}
+          animate={{ opacity: 1, scale: 1, y: 100 }}
+          transition={{ duration: 1, delay: 0.4 }}
+        >
+          <h1
+            className="w-full text-center font-black tracking-tight leading-none"
+            style={{ fontSize: "clamp(3rem, 17vw, 17rem)" }}
+          >
+            ALGONOTS
+          </h1>
+        </motion.div>
+      </div>
+    </motion.footer>
   )
 }
 

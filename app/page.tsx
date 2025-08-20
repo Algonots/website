@@ -180,8 +180,6 @@ export default function HomePage() {
         </div>
       </motion.section>
 
-      {/* Footer Section */}
-
     </div>
   )
 }
