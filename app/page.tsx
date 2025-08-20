@@ -3,6 +3,7 @@
 import { motion, useScroll, useTransform } from "framer-motion"
 import { useRef } from "react"
 import { Button } from "@/components/ui/button"
+import Image from "next/image"
 
 export default function HomePage() {
   const secondSectionRef = useRef<HTMLDivElement>(null)
@@ -12,8 +13,8 @@ export default function HomePage() {
   })
 
 
-  const imageScale = useTransform(scrollYProgress, [0, 0.76, 1], [0.6, 1.2, 1.2])
-  const imageOpacity = useTransform(scrollYProgress, [0, 0.3], [0.8, 1])
+  const imageScale = useTransform(scrollYProgress, [0, 0.76, 1], [0.6, 1.9, 1.8])
+  const imageOpacity = useTransform(scrollYProgress, [0, 0.8], [0.9, 1])
 
   return (
     <div className="overflow-hidden text-black">
@@ -27,13 +28,13 @@ export default function HomePage() {
         <div className="mx-auto w-full h-screen flex flex-col items-start justify-between">
           {/* Top text */}
           <motion.div
-            className="mb-8"
+            className=""
             initial={{ opacity: 0 }}
             animate={{ opacity: 1, clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)" }}
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
           >
             <h2 className="text-sm md:text-2xl font-bold text-black tracking-wider uppercase">
-              THIS IS WHERE WORK REMOTELY.
+              THIS. IS. WHERE. WORK. REWRITES.
             </h2>
             <p className="text-sm md:text-xl text-black max-w-md leading-relaxed">
               Welcome to the open gig ecosystem.
@@ -44,25 +45,32 @@ export default function HomePage() {
             </p>
           </motion.div>
 
-          <div className="w-full">
+          <div className="w-full ">
             {/* Main brand name */}
             <motion.div
               className="mb-5 text-center w-full"
               initial={{ opacity: 1, scale: 1, y: 500 }}
-              animate={{ opacity: 1, scale: 1, y: 0}}
+              animate={{ opacity: 1, scale: 1, y: 60}}
               transition={{ duration: 1, delay: 0.4 }}
             >
-              <h1
+              {/* <h1
                 className="w-full text-center font-black tracking-tight leading-none"
                 style={{ fontSize: "clamp(3rem, 17vw, 17rem)" }}
               >
                 ALGONOTS
-              </h1>
+              </h1> */}
+              <Image
+                src="/logo-black-nobg.png"
+                alt="Algonots Logo"
+                width={500}
+                height={500}
+                className="mx-auto -mt-12"
+              />
             </motion.div>
 
             {/* Launch info */}
             <motion.div
-              className="flex flex-col md:flex-row md:items-center md:justify-between mb-8"
+              className="flex flex-col md:flex-row items-center md:justify-between justify-center w-full "
               initial={{ opacity: 0 }}
               animate={{ opacity: 1, clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)" }}
               transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }}
@@ -147,7 +155,16 @@ export default function HomePage() {
           }}
         >
           <div className="w-full max-w-4xl mx-4 aspect-video bg-gray-800 rounded-lg flex items-center justify-center">
-            <span className="text-gray-400 text-lg">Image</span>
+            <video
+              className="w-full h-full object-cover"
+              autoPlay
+              loop
+              muted
+              playsInline
+            >
+              <source src="/Algnots Vid.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
           </div>
         </motion.div>
       </motion.section>
