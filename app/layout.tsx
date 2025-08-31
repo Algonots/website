@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Algonots - Digital Innovation & Technology Solutions",
+  title: "Algonots",
   description: "Transform your digital presence with Algonots. We specialize in cutting-edge web development, mobile applications, and innovative technology solutions that drive business growth.",
   keywords: ["web development", "mobile apps", "digital solutions", "technology", "innovation", "business growth"],
   authors: [{ name: "Algonots" }],
