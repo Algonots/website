@@ -42,18 +42,47 @@ export default function HomePage() {
           <motion.div
             className=""
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1, clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)" }}
+            animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
           >
-            <h2 className="text-5xl md:text-7xl font-bold text-black tracking-wider uppercase">
-              THIS. IS. WHERE. WORK. REWRITES.
+            <h2 className="text-5xl md:text-4xl font-bold text-black tracking-wider uppercase">
+              {["THIS.", "IS.", "WHERE.", "WORK.", "REWRITES."].map((word, index) => (
+                <motion.span
+                  key={index}
+                  className="inline-block mr-4"
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.6,
+                    delay: 0.4 + index * 0.15,
+                    ease: "easeOut"
+                  }}
+                >
+                  {word}
+                </motion.span>
+              ))}
             </h2>
-            <p className="text-xl md:text-4xl text-black  leading-relaxed">
-              Welcome to the open gig ecosystem.
-              <br />
-              Interoperable. Verified. Decentralized.
-              <br />
-              Built for startups, researchers, freelancers, platforms—everyone.
+            <p className="text-xl md:text-3xl text-black leading-tight mt-4 w-1/2">
+              {[
+                "Welcome", "to", "the", "open", "gig", "ecosystem.",
+                "Interoperable.", "Verified.", "Decentralized.",
+                "Built", "for", "startups,", "researchers,", "freelancers,", "platforms—everyone."
+              ].map((word, index) => (
+                <motion.span
+                  key={index}
+                  className="inline-block mr-2"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.5,
+                    delay: 1 + index * 0.08,
+                    ease: "easeOut"
+                  }}
+                >
+                  {word}
+                  {(index === 5 || index === 8) && <br />}
+                </motion.span>
+              ))}
             </p>
             
           </motion.div>
@@ -110,7 +139,7 @@ export default function HomePage() {
                 >
                   <Button
                     variant="default"
-                    className="w-full sm:w-auto text-lg bg-primary text-white hover:bg-white hover:text-black hover:border-black transition-colors duration-200 ease-in-out px-6 py-2 font-semibold"
+                    className="w-full sm:w-auto text-lg bg-white text-black hover:bg-black hover:text-white  border-2 border-black transition-colors duration-200 ease-in-out px-6 py-2 font-semibold"
                   >
                     Join the Grid
                   </Button>
