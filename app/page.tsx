@@ -305,8 +305,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <FooterSection />
 
       {/* Join Grid Modal */}
       <JoinGridModal
