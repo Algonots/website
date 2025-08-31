@@ -477,7 +477,7 @@ export function JoinGridModal({ isOpen, onClose }: JoinGridModalProps) {
                   transition={{ delay: 1.4, duration: 0.6 }}
                 >
                   <label className="block text-sm font-semibold text-gray-900 mb-2">
-                    Describe what you're building or exploring
+                    Describe what you&apos;re building or exploring
                     <span className="block text-xs font-normal text-gray-500">
                       Tell us more about your use case, idea, or what you&apos;re looking to do on Algonots.
                     </span>
