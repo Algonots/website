@@ -295,7 +295,7 @@ export default function HomePage() {
               <ProjectCard
                 title="QSEVERSE"
                 description="Your digital passport to store, own, and share learning credentials — secure, global, and tamper-proof"
-                imageUrl="/qseverse.webp"
+                imageUrl="/test.png"
                 imageAlt="QSEVERSE project preview"
                 tags={["UI-UX", "Web Development"]}
                 href="https://qseverse.com/"

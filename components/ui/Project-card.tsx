@@ -26,7 +26,7 @@ export function ProjectCard({ title, description, imageUrl, imageAlt, tags, href
           src={imageUrl || ""}
           alt={imageAlt || ""}
           fill
-          className="object-contain transition-transform duration-300 group-hover:scale-105 rounded-md"
+          className="object-cover transition-transform duration-300 group-hover:scale-105 rounded-md"
         />
       </div>
 
