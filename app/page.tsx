@@ -111,13 +111,13 @@ export default function HomePage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.7, ease: "easeOut" }}
               >
-                {/* <a
+                <a
                   href="https://calendly.com/algonots/lets-talk"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto"
                 >
-                  <motion.button
+                  <motion.div
                     initial={{ opacity: 0, y: 40 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.8, ease: "easeOut" }}
@@ -129,22 +129,22 @@ export default function HomePage() {
                     >
                       Let&apos;s Talk
                     </Button>
-                  </motion.button>
-                </a> */}
-                <motion.button
+                  </motion.div>
+                </a>
+                <motion.div
                   initial={{ opacity: 0, y: 40 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 1, ease: "easeOut" }}
                   className="w-full sm:w-auto"
-                  onClick={() => setIsJoinGridModalOpen(true)}
                 >
                   <Button
                     variant="default"
-                    className="w-full sm:w-auto text-lg bg-white text-black hover:bg-black hover:text-white  border-2 border-black transition-colors duration-200 ease-in-out px-6 py-2 font-semibold"
+                    className="w-full sm:w-auto text-lg bg-white text-black hover:bg-black hover:text-white border-2 border-black transition-colors duration-200 ease-in-out px-6 py-2 font-semibold"
+                    onClick={() => setIsJoinGridModalOpen(true)}
                   >
                     Join the Grid
                   </Button>
-                </motion.button>
+                </motion.div>
               </motion.div>
           </div>
         </div>

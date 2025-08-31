@@ -13,17 +13,22 @@ const FooterSection = () => {
       transition={{ duration: 1 }}
       viewport={{ once: true }}
     >
-      <div className="mx-auto flex flex-col items-center md:items-end justify-between h-full">
-        <div className="flex flex-col md:flex-row items-center md:items-start justify-between w-full gap-8">
-          {/* Contact Information */}
+      <div className="mx-auto flex flex-col items-center justify-between h-full">
+        <div className="flex flex-col md:flex-row items-center justify-center md:justify-end w-full gap-8">
+        
+          {/* Get In Touch Section */}
           <motion.div
-            className="text-center md:text-left flex flex-col items-center md:items-start gap-4"
+            className="text-center md:text-right flex flex-col items-center md:items-end justify-center gap-4 md:ml-auto"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
             viewport={{ once: true }}
           >
-            <h3 className="text-lg md:text-xl font-semibold text-white mb-2">CONTACT</h3>
+            <p className="text-xl md:text-2xl text-gray-400">
+              WE WOULD LOVE TO
+              <br />
+              HEAR MORE FROM YOU
+            </p>
             <div className="space-y-2">
               <a 
                 href="mailto:connect@algonots.com" 
@@ -38,27 +43,6 @@ const FooterSection = () => {
                 +91 9496138219
               </a>
             </div>
-          </motion.div>
-
-          {/* Get In Touch Section */}
-          <motion.div
-            className="text-center md:text-right flex flex-col items-center md:items-end justify-center gap-4"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            viewport={{ once: true }}
-          >
-            <p className="text-xl md:text-2xl text-gray-400">
-              WE WOULD LOVE TO
-              <br />
-              HEAR MORE FROM YOU
-            </p>
-            <Button
-              variant="outline"
-              className="bg-transparent border-white text-white hover:bg-white hover:text-black transition-all duration-200 ease-in-out"
-            >
-              GET IN TOUCH
-            </Button>
           </motion.div>
         </div>
 

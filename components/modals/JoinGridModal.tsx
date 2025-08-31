@@ -21,11 +21,21 @@ interface FormData {
   websiteLinkedIn: string
 }
 
+interface ValidationErrors {
+  descriptions?: string
+  fullName?: string
+  organizationName?: string
+  emailAddress?: string
+  contactNumber?: string
+  general?: string
+}
+
 type SubmissionStatus = 'idle' | 'submitting' | 'success' | 'error'
 
 export function JoinGridModal({ isOpen, onClose }: JoinGridModalProps) {
   const [isClosing, setIsClosing] = useState(false)
   const [submissionStatus, setSubmissionStatus] = useState<SubmissionStatus>('idle')
+  const [validationErrors, setValidationErrors] = useState<ValidationErrors>({})
   const [formData, setFormData] = useState<FormData>({
     descriptions: [],
     fullName: "",
@@ -41,8 +51,8 @@ export function JoinGridModal({ isOpen, onClose }: JoinGridModalProps) {
     "I have a gig platform to integrate",
     "I manage a talent pool or community",
     "I want to post a project and get it done",
-    "I&apos;m a freelancer and want to join the network",
-    "I&apos;m exploring open gig infrastructure",
+    "I'm a freelancer and want to join the network",
+    "I'm exploring open gig infrastructure",
   ]
 
   const handleDescriptionToggle = (option: string) => {
@@ -58,19 +68,53 @@ export function JoinGridModal({ isOpen, onClose }: JoinGridModalProps) {
     setFormData(prev => ({ ...prev, [field]: value }))
   }
 
+  const validateForm = (): boolean => {
+    const errors: ValidationErrors = {}
+
+    // Validate descriptions
+    if (formData.descriptions.length === 0) {
+      errors.descriptions = "Please select at least one option that describes you"
+    }
+
+    // Validate full name
+    if (!formData.fullName.trim()) {
+      errors.fullName = "Full name is required"
+    } else if (formData.fullName.trim().length < 2) {
+      errors.fullName = "Full name must be at least 2 characters"
+    }
+
+    // Validate organization name
+    if (!formData.organizationName.trim()) {
+      errors.organizationName = "Organization name is required"
+    }
+
+    // Validate email
+    if (!formData.emailAddress.trim()) {
+      errors.emailAddress = "Email address is required"
+    } else {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+      if (!emailRegex.test(formData.emailAddress)) {
+        errors.emailAddress = "Please enter a valid email address"
+      }
+    }
+
+    // Validate contact number (optional but if provided, should be valid)
+    if (formData.contactNumber.trim() && formData.contactNumber.trim().length < 10) {
+      errors.contactNumber = "Please enter a valid contact number (at least 10 digits)"
+    }
+
+    setValidationErrors(errors)
+    return Object.keys(errors).length === 0
+  }
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     
-    // Basic validation
-    if (!formData.fullName || !formData.emailAddress || !formData.organizationName) {
-      console.error('Required fields are missing')
-      alert('Please fill in all required fields')
-      return
-    }
+    // Clear previous errors
+    setValidationErrors({})
     
-    if (formData.descriptions.length === 0) {
-      console.error('No descriptions selected')
-      alert('Please select at least one option for "What best describes you?"')
+    // Validate form
+    if (!validateForm()) {
       return
     }
     
@@ -125,10 +169,17 @@ export function JoinGridModal({ isOpen, onClose }: JoinGridModalProps) {
           })
         }, 2000)
       } else {
-        throw new Error(`Submission failed: ${responseData.message || 'Unknown error'}`)
+        const errorMessage = responseData.message || 'Submission failed. Please try again.'
+        setValidationErrors({ general: errorMessage })
+        setSubmissionStatus('error')
+        return
       }
     } catch (error) {
       console.error('Error submitting form:', error)
+      const errorMessage = error instanceof Error 
+        ? error.message 
+        : 'Network error. Please check your connection and try again.'
+      setValidationErrors({ general: errorMessage })
       setSubmissionStatus('error')
     }
   }
@@ -299,12 +350,12 @@ export function JoinGridModal({ isOpen, onClose }: JoinGridModalProps) {
                       Submission Failed
                     </motion.h3>
                     <motion.p
-                      className="text-lg text-gray-600 max-w-md"
+                      className="text-lg text-red-500 max-w-md font-medium"
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.6, duration: 0.6 }}
                     >
-                      Something went wrong. Please try again or contact us directly.
+                      {validationErrors.general || 'Something went wrong. Please try again or contact us directly.'}
                     </motion.p>
                   </div>
 
@@ -315,7 +366,10 @@ export function JoinGridModal({ isOpen, onClose }: JoinGridModalProps) {
                     transition={{ delay: 0.8, duration: 0.6 }}
                   >
                     <Button
-                      onClick={() => setSubmissionStatus('idle')}
+                      onClick={() => {
+                        setSubmissionStatus('idle')
+                        setValidationErrors({})
+                      }}
                       variant="outline"
                       className="px-6 py-3 text-lg border-black text-black hover:bg-black hover:text-white transition-colors duration-200"
                     >
@@ -358,6 +412,16 @@ export function JoinGridModal({ isOpen, onClose }: JoinGridModalProps) {
                       </motion.label>
                     ))}
                   </div>
+                  {validationErrors.descriptions && (
+                    <motion.p
+                      className="text-sm text-red-500 mt-2"
+                      initial={{ opacity: 0, y: -10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.3 }}
+                    >
+                      {validationErrors.descriptions}
+                    </motion.p>
+                  )}
                 </div>
 
                 {/* Questions 2-5: Two-column layout for better space utilization */}
@@ -369,7 +433,7 @@ export function JoinGridModal({ isOpen, onClose }: JoinGridModalProps) {
                     transition={{ delay: 0.9, duration: 0.6 }}
                   >
                     <label className="block text-sm font-semibold text-gray-900 mb-2">
-                      Full Name
+                      Full Name *
                       <span className="block text-xs font-normal text-gray-500">
                         Your name or primary contact person
                       </span>
@@ -378,10 +442,21 @@ export function JoinGridModal({ isOpen, onClose }: JoinGridModalProps) {
                       type="text"
                       value={formData.fullName}
                       onChange={(e) => handleInputChange("fullName", e.target.value)}
-                      className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent transition-all"
+                      className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-black focus:border-transparent transition-all ${
+                        validationErrors.fullName ? 'border-red-500' : 'border-gray-200'
+                      }`}
                       placeholder="Enter your full name"
-                      required
                     />
+                    {validationErrors.fullName && (
+                      <motion.p
+                        className="text-sm text-red-500 mt-1"
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.3 }}
+                      >
+                        {validationErrors.fullName}
+                      </motion.p>
+                    )}
                   </motion.div>
 
                   {/* Question 4: Role / Designation */}
@@ -414,7 +489,7 @@ export function JoinGridModal({ isOpen, onClose }: JoinGridModalProps) {
                   transition={{ delay: 1.0, duration: 0.6 }}
                 >
                   <label className="block text-sm font-semibold text-gray-900 mb-2">
-                    Organization / Community Name
+                    Organization / Community Name *
                     <span className="block text-xs font-normal text-gray-500">
                       Startup, institution, platform, or community you&apos;re representing
                     </span>
@@ -423,10 +498,21 @@ export function JoinGridModal({ isOpen, onClose }: JoinGridModalProps) {
                     type="text"
                     value={formData.organizationName}
                     onChange={(e) => handleInputChange("organizationName", e.target.value)}
-                    className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent transition-all"
+                    className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-black focus:border-transparent transition-all ${
+                      validationErrors.organizationName ? 'border-red-500' : 'border-gray-200'
+                    }`}
                     placeholder="Enter organization name"
-                    required
                   />
+                  {validationErrors.organizationName && (
+                    <motion.p
+                      className="text-sm text-red-500 mt-1"
+                      initial={{ opacity: 0, y: -10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.3 }}
+                    >
+                      {validationErrors.organizationName}
+                    </motion.p>
+                  )}
                 </motion.div>
 
                 {/* Questions 5-6: Two-column layout */}
@@ -444,10 +530,21 @@ export function JoinGridModal({ isOpen, onClose }: JoinGridModalProps) {
                       type="tel"
                       value={formData.contactNumber}
                       onChange={(e) => handleInputChange("contactNumber", e.target.value)}
-                      className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent transition-all"
+                      className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-black focus:border-transparent transition-all ${
+                        validationErrors.contactNumber ? 'border-red-500' : 'border-gray-200'
+                      }`}
                       placeholder="Enter your phone number"
-                      required
                     />
+                    {validationErrors.contactNumber && (
+                      <motion.p
+                        className="text-sm text-red-500 mt-1"
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.3 }}
+                      >
+                        {validationErrors.contactNumber}
+                      </motion.p>
+                    )}
                   </motion.div>
 
                   {/* Question 6: Email Address */}
@@ -457,16 +554,27 @@ export function JoinGridModal({ isOpen, onClose }: JoinGridModalProps) {
                     transition={{ delay: 1.3, duration: 0.6 }}
                   >
                     <label className="block text-sm font-semibold text-gray-900 mb-2">
-                      Email Address
+                      Email Address *
                     </label>
                     <input
                       type="email"
                       value={formData.emailAddress}
                       onChange={(e) => handleInputChange("emailAddress", e.target.value)}
-                      className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent transition-all"
+                      className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-black focus:border-transparent transition-all ${
+                        validationErrors.emailAddress ? 'border-red-500' : 'border-gray-200'
+                      }`}
                       placeholder="Enter your email address"
-                      required
                     />
+                    {validationErrors.emailAddress && (
+                      <motion.p
+                        className="text-sm text-red-500 mt-1"
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.3 }}
+                      >
+                        {validationErrors.emailAddress}
+                      </motion.p>
+                    )}
                   </motion.div>
                 </div>
 
@@ -513,6 +621,20 @@ export function JoinGridModal({ isOpen, onClose }: JoinGridModalProps) {
                     required
                   />
                 </motion.div>
+
+                {/* General Error Message */}
+                {validationErrors.general && (
+                  <motion.div
+                    className="bg-red-50 border border-red-200 rounded-lg p-4"
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <p className="text-sm text-red-500 font-medium">
+                      {validationErrors.general}
+                    </p>
+                  </motion.div>
+                )}
 
                 {/* Submit Button */}
                 <motion.div
