@@ -44,7 +44,6 @@ export async function POST(request: NextRequest) {
     
     console.log('Connected to Google Sheet:', doc.title)
     
-    // Get the first sheet (or you can specify by title)
     const sheet = doc.sheetsByIndex[0]
     
     // Add the row data

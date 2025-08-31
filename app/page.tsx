@@ -286,7 +286,7 @@ export default function HomePage() {
               <ProjectCard
                 title="ONETAC"
                 description="Unifies network transforming tourism by making India’s stories, experiences, and opportunities accessible to all"
-                imageUrl="/project-1.jpg"
+                imageUrl="/onetac.webp"
                 imageAlt="ONETAC project preview"
                 tags={["Prototype", "UI-UX", "Web Development"]}
                 href="https://onetac.org/"
@@ -295,7 +295,7 @@ export default function HomePage() {
               <ProjectCard
                 title="QSEVERSE"
                 description="Your digital passport to store, own, and share learning credentials — secure, global, and tamper-proof"
-                imageUrl="/project-1.jpg"
+                imageUrl="/qseverse.webp"
                 imageAlt="QSEVERSE project preview"
                 tags={["UI-UX", "Web Development"]}
                 href="https://qseverse.com/"
