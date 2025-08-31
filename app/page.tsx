@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import Image from "next/image"
 import { ProjectCard } from "@/components/ui/Project-card"
 import { JoinGridModal } from "@/components/modals/JoinGridModal"
+import FooterSection from "@/components/shared/footer"
 
 export default function HomePage() {
   const secondSectionRef = useRef<HTMLDivElement>(null)
@@ -303,6 +304,9 @@ export default function HomePage() {
           </motion.div>
         </div>
       </section>
+
+      {/* Footer */}
+      <FooterSection />
 
       {/* Join Grid Modal */}
       <JoinGridModal

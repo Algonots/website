@@ -13,43 +13,75 @@ const FooterSection = () => {
       transition={{ duration: 1 }}
       viewport={{ once: true }}
     >
-      <div className=" mx-auto flex flex-col items-center md:items-end justify-between h-full">
-        <motion.div
-          className="text-center md:text-right flex flex-col items-center md:items-end justify-center gap-4"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          viewport={{ once: true }}
-        >
-          <p className="text-xl md:text-2xl text-gray-400 ">
-            WE WOULD LOVE TO
-            <br />
-            HEAR MORE FROM YOU
-          </p>
-          <Button
-            variant="outline"
-            className="bg-transparent border-white text-white hover:bg-white hover:text-black transition-all duration-200 ease-in-out"
+      <div className="mx-auto flex flex-col items-center md:items-end justify-between h-full">
+        <div className="flex flex-col md:flex-row items-center md:items-start justify-between w-full gap-8">
+          {/* Contact Information */}
+          <motion.div
+            className="text-center md:text-left flex flex-col items-center md:items-start gap-4"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            viewport={{ once: true }}
           >
-            GET IN TOUCH
-          </Button>
-        </motion.div>
+            <h3 className="text-lg md:text-xl font-semibold text-white mb-2">CONTACT</h3>
+            <div className="space-y-2">
+              <a 
+                href="mailto:connect@algonots.com" 
+                className="block text-gray-300 hover:text-white transition-colors duration-200"
+              >
+                connect@algonots.com
+              </a>
+              <a 
+                href="tel:+919496138219" 
+                className="block text-gray-300 hover:text-white transition-colors duration-200"
+              >
+                +91 9496138219
+              </a>
+            </div>
+          </motion.div>
 
+          {/* Get In Touch Section */}
+          <motion.div
+            className="text-center md:text-right flex flex-col items-center md:items-end justify-center gap-4"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            viewport={{ once: true }}
+          >
+            <p className="text-xl md:text-2xl text-gray-400">
+              WE WOULD LOVE TO
+              <br />
+              HEAR MORE FROM YOU
+            </p>
+            <Button
+              variant="outline"
+              className="bg-transparent border-white text-white hover:bg-white hover:text-black transition-all duration-200 ease-in-out"
+            >
+              GET IN TOUCH
+            </Button>
+          </motion.div>
+        </div>
+
+        {/* Logo Section */}
         <motion.div
-          className="-mt-5 text-center w-full overflow-hidden"
-          initial={{ opacity: 1, scale: 1, y: 500 }}
-          animate={{ opacity: 1, scale: 1, y: 100 }}
-          transition={{ duration: 1, delay: 0.4 }}
+          className="text-center w-full overflow-hidden mt-8"
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.6 }}
+          viewport={{ once: true }}
         >
           <Image
             src="/logo-black-nobg.png"
             alt="Algonots Logo"
             width={500}
-            height={900}
-            className="mx-auto object-cover  brightness-100 invert-100"
+            height={500}
+            className="mx-auto object-contain brightness-100 invert"
           />
         </motion.div>
       </div>
-      <div className="absolute bottom-10 left-0 w-full px-4  flex justify-center md:justify-start">
+      
+      {/* Copyright */}
+      <div className="absolute bottom-10 left-0 w-full px-4 flex justify-center md:justify-start">
         <span className="text-xs text-gray-500">©Algonots {new Date().getFullYear()}</span>
       </div>
     </motion.footer>
