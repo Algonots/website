@@ -111,7 +111,7 @@ export default function HomePage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.7, ease: "easeOut" }}
               >
-                <a
+                {/* <a
                   href="https://calendly.com/algonots/lets-talk"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -130,7 +130,7 @@ export default function HomePage() {
                       Let&apos;s Talk
                     </Button>
                   </motion.button>
-                </a>
+                </a> */}
                 <motion.button
                   initial={{ opacity: 0, y: 40 }}
                   animate={{ opacity: 1, y: 0 }}
