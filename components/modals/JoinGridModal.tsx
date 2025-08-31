@@ -1,7 +1,7 @@
 "use client"
 
 import { motion, AnimatePresence } from "framer-motion"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { X } from "lucide-react"
 
@@ -41,8 +41,8 @@ export function JoinGridModal({ isOpen, onClose }: JoinGridModalProps) {
     "I have a gig platform to integrate",
     "I manage a talent pool or community",
     "I want to post a project and get it done",
-    "I'm a freelancer and want to join the network",
-    "I'm exploring open gig infrastructure",
+    "I&apos;m a freelancer and want to join the network",
+    "I&apos;m exploring open gig infrastructure",
   ]
 
   const handleDescriptionToggle = (option: string) => {
@@ -416,7 +416,7 @@ export function JoinGridModal({ isOpen, onClose }: JoinGridModalProps) {
                   <label className="block text-sm font-semibold text-gray-900 mb-2">
                     Organization / Community Name
                     <span className="block text-xs font-normal text-gray-500">
-                      Startup, institution, platform, or community you're representing
+                      Startup, institution, platform, or community you&apos;re representing
                     </span>
                   </label>
                   <input
@@ -479,7 +479,7 @@ export function JoinGridModal({ isOpen, onClose }: JoinGridModalProps) {
                   <label className="block text-sm font-semibold text-gray-900 mb-2">
                     Describe what you're building or exploring
                     <span className="block text-xs font-normal text-gray-500">
-                      Tell us more about your use case, idea, or what you're looking to do on Algonots.
+                      Tell us more about your use case, idea, or what you&apos;re looking to do on Algonots.
                     </span>
                   </label>
                   <textarea
@@ -501,7 +501,7 @@ export function JoinGridModal({ isOpen, onClose }: JoinGridModalProps) {
                   <label className="block text-sm font-semibold text-gray-900 mb-2">
                     Website or LinkedIn
                     <span className="block text-xs font-normal text-gray-500">
-                      Link to your org's site or personal profile
+                      Link to your org&apos;s site or personal profile
                     </span>
                   </label>
                   <input

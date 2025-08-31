@@ -127,7 +127,7 @@ export default function HomePage() {
                       variant="outline"
                       className="w-full sm:w-auto text-lg bg-black text-white hover:bg-white hover:text-black hover:border-black transition-colors duration-200 ease-in-out px-6 py-2 font-semibold"
                     >
-                      Let's Talk
+                      Let&apos;s Talk
                     </Button>
                   </motion.button>
                 </a>
