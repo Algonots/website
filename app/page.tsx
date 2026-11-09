@@ -7,7 +7,12 @@ import { home, liveCount, nowBuilding, projectCount, projects } from "@/content/
 
 export const metadata: Metadata = {
   title: { absolute: "Algonots · AI-native product studio" },
+  // Page-level openGraph replaces the layout's, so repeat the shared fields.
   openGraph: {
+    type: "website",
+    siteName: "Algonots",
+    locale: "en_IN",
+    images: [{ url: "/android-chrome-512x512.png", width: 512, height: 512, alt: "Algonots" }],
     title: home.headline.join(" "),
     description: `${projectCount} products across education, tourism and field operations. See the work.`,
   },
