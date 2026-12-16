@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { site } from "@/content/site";
+import { home, site } from "@/content/site";
 import "./globals.css";
 
 // Self-hosted so builds never depend on reaching Google Fonts.
@@ -21,7 +21,7 @@ const jetbrainsMono = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Algonots · AI-native product studio",
+    default: home.title,
     template: "%s · Algonots",
   },
   description: site.description,

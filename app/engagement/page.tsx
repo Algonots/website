@@ -3,23 +3,12 @@ import Link from "next/link";
 import Arrow from "@/components/Arrow";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
-import { engagement, type Rich } from "@/content/site";
+import { engagement } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Engagement",
   description: `${engagement.title} ${engagement.sub}`,
 };
-
-function RichText({ value }: { value: Rich }) {
-  const inner = value.href ? (
-    <Link href={value.href} className="hit">
-      {value.text}
-    </Link>
-  ) : (
-    value.text
-  );
-  return value.confirm ? <span className="tbc">{inner}</span> : <>{inner}</>;
-}
 
 export default function EngagementPage() {
   return (
@@ -43,21 +32,11 @@ export default function EngagementPage() {
                 <dl>
                   <div>
                     <dt>Good for</dt>
-                    <dd>
-                      <RichText value={m.goodFor} />
-                    </dd>
+                    <dd>{m.goodFor}</dd>
                   </div>
                   <div>
                     <dt>How it works</dt>
-                    <dd>
-                      <RichText value={m.how} />
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Example</dt>
-                    <dd>
-                      <RichText value={m.example} />
-                    </dd>
+                    <dd>{m.how}</dd>
                   </div>
                 </dl>
               </section>

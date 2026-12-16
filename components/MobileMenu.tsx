@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { site, type PageKey } from "@/content/site";
 import Arrow from "./Arrow";
 
@@ -16,6 +16,7 @@ const LINKS: { key: PageKey; label: string; href: string }[] = [
 export default function MobileMenu({ current }: { current: PageKey }) {
   const [open, setOpen] = useState(false);
   const id = useId();
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -23,7 +24,14 @@ export default function MobileMenu({ current }: { current: PageKey }) {
       if (e.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    // Keep the page behind still while the menu is open.
+    const before = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    panelRef.current?.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = before;
+    };
   }, [open]);
 
   const close = () => setOpen(false);
@@ -42,8 +50,9 @@ export default function MobileMenu({ current }: { current: PageKey }) {
         </svg>
         {open ? "Close" : "Menu"}
       </button>
+      {open && <div className="menu-scrim" aria-hidden="true" onClick={close} />}
       {open && (
-        <div id={id} className="menu-panel">
+        <div id={id} ref={panelRef} className="menu-panel">
           {LINKS.map((l) => (
             <Link
               key={l.key}
@@ -59,6 +68,9 @@ export default function MobileMenu({ current }: { current: PageKey }) {
           <p className="menu-panel__contact">
             <a href={`mailto:${site.email}`}>{site.email}</a>
             <a href={site.phone.href}>{site.phone.display}</a>
+            <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+              WhatsApp ↗
+            </a>
           </p>
         </div>
       )}

@@ -43,7 +43,7 @@ The form posts to `/api/contact`, which emails the enquiry through [Resend](http
    - `CONTACT_FROM_EMAIL`: the sender
 3. To send from an `@algonots.com` address, add the domain in Resend and copy the DNS records it gives you into GoDaddy (Domain → DNS). Until then, leave the sender as `onboarding@resend.dev`; Resend only delivers those to the email that owns the Resend account, so sign up with the address in `CONTACT_TO_EMAIL`.
 
-If the key is missing, the form tells visitors to email connect@algonots.com instead of failing silently.
+If the key is missing, the form tells visitors to email akshaya@algonots.com instead of failing silently.
 
 ## Deploy
 

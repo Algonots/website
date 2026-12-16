@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import SiteHeader from "@/components/SiteHeader";
 import WorkExplorer from "@/components/WorkExplorer";
-import { projects, work } from "@/content/site";
+import { projects } from "@/content/site";
 
 // Only the projects listed in content/site.ts get a page; anything else is a 404.
 export const dynamicParams = false;
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   if (!p) return {};
   return {
     title: p.name,
-    description: p.line ?? work.placeholderText,
+    description: p.line,
     alternates: { canonical: `/work/${p.id}` },
   };
 }

@@ -21,17 +21,18 @@ export default function ConnectPage() {
             <span>.</span>
           </h1>
           <p className="connect__lead">{connect.lead}</p>
-          <p className="connect__note">
-            {connect.note.confirm ? <span className="tbc">{connect.note.text}</span> : connect.note.text}
-          </p>
-          <div className="connect__direct">
-            <p className="label">{connect.directLabel}</p>
-            <a href={`mailto:${site.email}`}>{site.email}</a>
-            <a href={site.phone.href}>{site.phone.display}</a>
-          </div>
+          <p className="connect__note">{connect.note}</p>
         </div>
         <div className="panel">
           <ContactForm />
+        </div>
+        <div className="connect__direct">
+          <p className="label">{connect.directLabel}</p>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <a href={site.phone.href}>{site.phone.display}</a>
+          <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+            WhatsApp ↗
+          </a>
         </div>
       </main>
       <SiteFooter variant="slim" />

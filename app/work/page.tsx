@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import WorkExplorer from "@/components/WorkExplorer";
-import { projectCount, work } from "@/content/site";
+import { countLine, work } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: `${work.intro} ${projectCount} projects across education, tourism, research and field operations.`,
+  description: `${work.intro} ${countLine}.`,
 };
 
 export default function WorkPage() {
