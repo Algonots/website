@@ -1,34 +1,54 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { connect } from "@/content/site";
-import { checkEnquiry, LIMITS, type Enquiry } from "@/lib/contact";
+import { checkEnquiry, LIMITS, type Enquiry, type EnquiryErrors } from "@/lib/contact";
 import Arrow from "./Arrow";
 
 const f = connect.form;
 
-const EMPTY: Enquiry = { idea: "", who: null, stage: null, when: null, source: null, name: "", email: "" };
+const EMPTY: Enquiry = { who: null, stage: null, idea: "", when: null, name: "", email: "", phone: "", source: null };
 
 type ChoiceKey = "who" | "stage" | "when" | "source";
+type FieldKey = keyof EnquiryErrors;
+
+function message(key: FieldKey, kind: "missing" | "format") {
+  if (key === "email" && kind === "format") return f.errors.emailFormat;
+  return f.errors[key];
+}
 
 export default function ContactForm() {
   const [data, setData] = useState<Enquiry>(EMPTY);
-  const [error, setError] = useState("");
+  const [errors, setErrors] = useState<EnquiryErrors>({});
+  const [tried, setTried] = useState(false);
+  const [sendError, setSendError] = useState("");
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [trap, setTrap] = useState("");
 
   const set = (patch: Partial<Enquiry>) => {
-    setData((d) => ({ ...d, ...patch }));
-    setError("");
+    const next = { ...data, ...patch };
+    setData(next);
+    setSendError("");
+    // After a first try at sending, re-check as they type so fixed fields clear at once.
+    if (tried) setErrors(checkEnquiry(next));
   };
 
   async function submit(e: FormEvent) {
     e.preventDefault();
-    const problem = checkEnquiry(data);
-    if (problem) {
-      setError(f.errors[problem]);
+    const found = checkEnquiry(data);
+    setErrors(found);
+    setTried(true);
+    if (Object.keys(found).length) {
+      // Take them to the first problem; on a phone it is often off screen.
+      requestAnimationFrame(() => {
+        const el = document.querySelector<HTMLElement>('[data-invalid="true"]');
+        if (!el) return;
+        el.scrollIntoView({ block: "center", behavior: "smooth" });
+        const target = el.tagName === "FIELDSET" ? el.querySelector<HTMLElement>("button") : el;
+        target?.focus({ preventScroll: true });
+      });
       return;
     }
     setSending(true);
@@ -41,7 +61,7 @@ export default function ContactForm() {
       if (!res.ok) throw new Error(String(res.status));
       setSent(true);
     } catch {
-      setError(f.errors.send);
+      setSendError(f.errors.send);
     } finally {
       setSending(false);
     }
@@ -56,13 +76,15 @@ export default function ContactForm() {
         <p>{connect.thanks.body(data.email.trim())}</p>
         <div className="thanks__actions">
           <Link href="/work" className="thanks__work">
-            See the work
+            {connect.thanks.work}
           </Link>
           <button
             type="button"
             className="thanks__again"
             onClick={() => {
               setData(EMPTY);
+              setErrors({});
+              setTried(false);
               setSent(false);
             }}
           >
@@ -73,75 +95,113 @@ export default function ContactForm() {
     );
   }
 
-  const choices = (key: ChoiceKey, label: React.ReactNode, options: string[]) => (
-    <fieldset className="fieldset">
-      <legend>{label}</legend>
-      <div className="chips">
-        {options.map((o) => (
-          <button
-            key={o}
-            type="button"
-            className="chip"
-            aria-pressed={data[key] === o}
-            onClick={() => set({ [key]: data[key] === o ? null : o })}
-          >
-            {o}
-          </button>
-        ))}
-      </div>
-    </fieldset>
+  const err = (key: FieldKey) => {
+    const kind = errors[key];
+    return kind ? (
+      <p id={`err-${key}`} className="field__error">
+        {message(key, kind)}
+      </p>
+    ) : null;
+  };
+  const invalid = (key: FieldKey) => (errors[key] ? "true" : undefined);
+  const optional = <span>{f.optional}</span>;
+
+  const choices = (key: ChoiceKey, label: ReactNode, options: string[]) => {
+    const checked = key === "who" || key === "stage";
+    return (
+      <fieldset
+        className={checked && errors[key] ? "fieldset is-invalid" : "fieldset"}
+        data-invalid={checked ? invalid(key) : undefined}
+        aria-describedby={checked && errors[key] ? `err-${key}` : undefined}
+      >
+        <legend>{label}</legend>
+        <div className="chips">
+          {options.map((o) => (
+            <button
+              key={o}
+              type="button"
+              className="chip"
+              aria-pressed={data[key] === o}
+              onClick={() => set({ [key]: data[key] === o ? null : o })}
+            >
+              {o}
+            </button>
+          ))}
+        </div>
+        {checked && err(key)}
+      </fieldset>
+    );
+  };
+
+  const input = (
+    key: "name" | "email" | "phone",
+    label: ReactNode,
+    props: React.InputHTMLAttributes<HTMLInputElement>,
+    wide = false,
+  ) => (
+    <div className={wide ? "field field--wide" : "field"}>
+      <label className="field">
+        <span className="field__label">{label}</span>
+        <input
+          name={key}
+          value={data[key]}
+          onChange={(e) => set({ [key]: e.target.value })}
+          aria-invalid={invalid(key)}
+          data-invalid={invalid(key)}
+          aria-describedby={errors[key] ? `err-${key}` : undefined}
+          {...props}
+        />
+      </label>
+      {err(key)}
+    </div>
   );
 
   return (
     <form className="form" onSubmit={submit} noValidate>
-      <label className="field">
-        <span className="field__label">{f.idea.label}</span>
-        <textarea
-          name="idea"
-          rows={4}
-          maxLength={LIMITS.idea}
-          placeholder={f.idea.placeholder}
-          value={data.idea}
-          onChange={(e) => set({ idea: e.target.value })}
-        />
-      </label>
-
       {choices("who", f.who.label, f.who.options)}
       {choices("stage", f.stage.label, f.stage.options)}
-      {choices("when", f.when.label, f.when.options)}
-      {choices(
-        "source",
-        <>
-          {f.source.label} <span>{f.source.optional}</span>
-        </>,
-        f.source.options,
-      )}
+
+      <div className="field">
+        <label className="field">
+          <span className="field__label">{f.idea.label}</span>
+          <textarea
+            name="idea"
+            rows={4}
+            maxLength={LIMITS.idea}
+            placeholder={f.idea.placeholder}
+            value={data.idea}
+            onChange={(e) => set({ idea: e.target.value })}
+            aria-invalid={invalid("idea")}
+            data-invalid={invalid("idea")}
+            aria-describedby={errors.idea ? "err-idea" : undefined}
+          />
+        </label>
+        {err("idea")}
+      </div>
+
+      {choices("when", <>{f.when.label} {optional}</>, f.when.options)}
 
       <div className="form__pair">
-        <label className="field">
-          <span className="field__label">{f.name}</span>
-          <input
-            type="text"
-            name="name"
-            autoComplete="name"
-            maxLength={LIMITS.name}
-            value={data.name}
-            onChange={(e) => set({ name: e.target.value })}
-          />
-        </label>
-        <label className="field">
-          <span className="field__label">{f.email}</span>
-          <input
-            type="email"
-            name="email"
-            autoComplete="email"
-            inputMode="email"
-            maxLength={LIMITS.email}
-            value={data.email}
-            onChange={(e) => set({ email: e.target.value })}
-          />
-        </label>
+        {input("name", f.name, { type: "text", autoComplete: "name", autoCapitalize: "words", maxLength: LIMITS.name })}
+        {input("email", f.email, {
+          type: "email",
+          autoComplete: "email",
+          inputMode: "email",
+          autoCapitalize: "off",
+          spellCheck: false,
+          maxLength: LIMITS.email,
+        })}
+        {input(
+          "phone",
+          <>
+            {f.phone.label} {optional}
+          </>,
+          { type: "tel", autoComplete: "tel", inputMode: "tel", placeholder: f.phone.placeholder, maxLength: LIMITS.phone },
+          true,
+        )}
       </div>
+
+      {choices("source", <>{f.source.label} {optional}</>, f.source.options)}
 
       <div className="form__trap" aria-hidden="true">
         <label>
@@ -150,16 +210,19 @@ export default function ContactForm() {
         </label>
       </div>
 
-      {error && (
+      {(Object.keys(errors).length > 0 || sendError) && (
         <p role="alert" className="form__error">
-          {error}
+          {sendError || f.summary}
         </p>
       )}
 
-      <button type="submit" className="form__send" disabled={sending}>
-        {sending ? f.sending : f.submit}
-        <Arrow />
-      </button>
+      <div className="form__foot">
+        <button type="submit" className="form__send" disabled={sending}>
+          {sending ? f.sending : f.submit}
+          <Arrow />
+        </button>
+        <p className="form__privacy">{f.privacy}</p>
+      </div>
     </form>
   );
 }

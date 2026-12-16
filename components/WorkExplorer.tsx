@@ -1,10 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
-import { liveCount, projectCount, projects, work, type Project, type Tag } from "@/content/site";
-import Arrow from "./Arrow";
+import { countLine, projects, work, type Project, type Tag } from "@/content/site";
 
 type FilterKey = "all" | Tag;
 
@@ -12,9 +10,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const inFilter = (p: Project, f: FilterKey) => f === "all" || p.tags.includes(f);
 const idFromPath = (path: string | null) => path?.match(/^\/work\/([^/?#]+)/)?.[1];
 
-const STATUS_NAME = { live: "live", progress: "in progress", delivered: "delivered", placeholder: "details coming" };
-const PILL_TEXT = { live: "Live", progress: "In progress", delivered: "Delivered", placeholder: "Details coming" };
-const statusOf = (p: Project) => (p.placeholder ? "placeholder" : (p.status ?? "delivered"));
+const STATUS_NAME = { live: "live", progress: "in progress", delivered: "delivered" };
+const PILL_TEXT = { live: "Live", progress: "In progress", delivered: "Delivered" };
 
 export default function WorkExplorer() {
   const pathname = usePathname();
@@ -53,9 +50,7 @@ export default function WorkExplorer() {
     <>
       <div className="container work__head">
         <div className="work__titles">
-          <p className="label">
-            {projectCount} projects · {liveCount} live
-          </p>
+          <p className="label">{countLine}</p>
           <h1 className="work__h1">{work.title}</h1>
           <p className="work__intro">{work.intro}</p>
         </div>
@@ -81,13 +76,13 @@ export default function WorkExplorer() {
       <div className="container wgrid">
         <nav className="windex" aria-label="Projects">
           {visible.map((p) => {
-            const st = statusOf(p);
+            const st = p.status;
             const on = p.id === selected.id;
             return (
               <button
                 key={p.id}
                 type="button"
-                className={p.placeholder ? "ibtn ibtn--placeholder" : "ibtn"}
+                className="ibtn"
                 aria-pressed={on}
                 aria-controls="detail"
                 onClick={() => go(p.id)}
@@ -130,12 +125,12 @@ function ProjectDetail({
   next: Project;
   onGo: (id: string) => void;
 }) {
-  const st = statusOf(p);
+  const st = p.status;
   const meta = (
     [
       ["Client", p.client],
       ["Place", p.place],
-      ["Year", p.year],
+      ["Timeline", p.timeline],
       ["Type", p.type],
     ] as const
   ).filter(([, v]) => v);
@@ -147,86 +142,56 @@ function ProjectDetail({
           <span className="cover__pos">{position}</span>
           <span className={`pill pill--${st}`}>{PILL_TEXT[st]}</span>
         </div>
-        <h2 className={p.placeholder ? "cover__name cover__name--placeholder" : "cover__name"}>{p.name}</h2>
+        <h2 className="cover__name">{p.name}</h2>
       </div>
 
-      {p.placeholder ? (
-        <>
-          <p className="lead lead--placeholder">{work.placeholderText}</p>
-          <Link href="/connect" className="ask-link">
-            Ask about {p.name}
-            <Arrow />
-          </Link>
-        </>
-      ) : (
-        <>
-          <div className="lead-row">
-            <p className="lead">{p.line}</p>
-            {p.stat && (
-              <div className="stat">
-                <span className="stat__value">{p.stat.value}</span>
-                <span className="stat__label">{p.stat.label}</span>
-              </div>
-            )}
+      <div className="lead-row">
+        <p className="lead">{p.line}</p>
+        {p.stat && (
+          <div className="stat">
+            <span className="stat__value">{p.stat.value}</span>
+            <span className="stat__label">{p.stat.label}</span>
           </div>
+        )}
+      </div>
 
-          {meta.length > 0 && (
-            <dl className="meta">
-              {meta.map(([k, v]) => (
-                <div key={k}>
-                  <dt>{k}</dt>
-                  <dd>{v}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-
-          {p.split && (
-            <div>
-              <h3 className="block__title">How it was built</h3>
-              <div className="split">
-                <div>
-                  <h4>AI agents</h4>
-                  <p>{p.split.agents}</p>
-                </div>
-                <div>
-                  <h4>Our people</h4>
-                  <p>{p.split.people}</p>
-                </div>
-              </div>
+      {(meta.length > 0 || p.team) && (
+        <dl className="meta">
+          {meta.map(([k, v]) => (
+            <div key={k}>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+          {p.team && (
+            <div className="meta__wide">
+              <dt>Team</dt>
+              <dd>{p.team}</dd>
             </div>
           )}
+        </dl>
+      )}
 
-          {p.built && (
-            <div>
-              <h3 className="block__title">{p.builtLabel ?? "What's inside"}</h3>
-              <ul className="built">
-                {p.built.map((b) => (
-                  <li key={b}>{b}</li>
-                ))}
-              </ul>
-            </div>
-          )}
+      <div>
+        <h3 className="block__title">{work.didLabel}</h3>
+        <ol className="did">
+          {p.did.map((item, i) => (
+            <li key={item}>
+              <span className="did__n">{pad(i + 1)}</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
 
-          {(p.result || p.link) && (
-            <div className="tail">
-              {p.result && <p className="result">{p.result}</p>}
-              {p.link && (
-                <a href={p.link.href} className="ext-link" target="_blank" rel="noopener noreferrer">
-                  {p.link.text} ↗
-                </a>
-              )}
-            </div>
-          )}
+      {p.result && <p className="result">{p.result}</p>}
 
-          {p.quoteFrom && (
-            <figure className="quote">
-              <p className="label">In their words</p>
-              <blockquote className={p.quote ? undefined : "is-placeholder"}>{p.quote ?? work.quotePlaceholder}</blockquote>
-              <figcaption>{p.quoteFrom}</figcaption>
-            </figure>
-          )}
-        </>
+      {p.link && (
+        <div className="tail">
+          <a href={p.link.href} className="ext-link" target="_blank" rel="noopener noreferrer">
+            {p.link.text} ↗
+          </a>
+        </div>
       )}
 
       <div className="pager">

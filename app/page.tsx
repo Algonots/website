@@ -3,10 +3,10 @@ import Link from "next/link";
 import { Fragment } from "react";
 import Arrow from "@/components/Arrow";
 import SiteHeader from "@/components/SiteHeader";
-import { home, liveCount, nowBuilding, projectCount, projects } from "@/content/site";
+import { countLine, home, nowBuilding, projects } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Algonots · AI-native product studio" },
+  title: { absolute: home.title },
   // Page-level openGraph replaces the layout's, so repeat the shared fields.
   openGraph: {
     type: "website",
@@ -14,13 +14,13 @@ export const metadata: Metadata = {
     locale: "en_IN",
     images: [{ url: "/android-chrome-512x512.png", width: 512, height: 512, alt: "Algonots" }],
     title: home.headline.join(" "),
-    description: `${projectCount} products across education, tourism and field operations. See the work.`,
+    description: home.share,
   },
 };
 
 // Six rows scroll at slightly different speeds; one name per row lights up in turn.
 const ROW_SECONDS = [96, 120, 104, 128, 100, 116];
-const LIT_INDEX = [2, 6, 0, 9, 4, 11];
+const LIT_INDEX = [2, 6, 0, 9, 4, 12];
 
 function Wall() {
   return (
@@ -100,9 +100,7 @@ export default function Home() {
               </Fragment>
             ))}
           </p>
-          <p>
-            {projectCount} projects · {liveCount} live
-          </p>
+          <p>{countLine}</p>
         </div>
       </div>
     </div>

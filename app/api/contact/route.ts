@@ -27,16 +27,17 @@ export async function POST(request: Request) {
   if (str(body.website, 200).trim()) return Response.json({ ok: true });
 
   const enquiry: Enquiry = {
-    idea: str(body.idea, LIMITS.idea).trim(),
     who: opt(body.who),
     stage: opt(body.stage),
+    idea: str(body.idea, LIMITS.idea).trim(),
     when: opt(body.when),
-    source: opt(body.source),
     name: str(body.name, LIMITS.name).trim(),
     email: str(body.email, LIMITS.email).trim(),
+    phone: str(body.phone, LIMITS.phone).trim(),
+    source: opt(body.source),
   };
-  const problem = checkEnquiry(enquiry);
-  if (problem) return Response.json({ ok: false, error: problem }, { status: 422 });
+  const problems = checkEnquiry(enquiry);
+  if (Object.keys(problems).length) return Response.json({ ok: false, errors: problems }, { status: 422 });
 
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
@@ -50,13 +51,16 @@ export async function POST(request: Request) {
   const text = [
     `New enquiry from ${enquiry.name} <${enquiry.email}>`,
     "",
-    "What they want to build:",
+    "What they're working on:",
     enquiry.idea,
     "",
     line("Who they are", enquiry.who),
-    line("Where the product is", enquiry.stage),
+    line("Where they are today", enquiry.stage),
     line("When they want to start", enquiry.when),
+    line("Phone or WhatsApp", enquiry.phone || null),
     line("How they heard about us", enquiry.source),
+    "",
+    "We promised a reply within 24 hours.",
     "",
     "Reply to this email to answer them directly.",
   ].join("\n");
@@ -68,7 +72,7 @@ export async function POST(request: Request) {
       from,
       to: [to],
       reply_to: enquiry.email,
-      subject: `New enquiry: ${enquiry.name}`,
+      subject: `New enquiry: ${enquiry.name}${enquiry.who ? ` (${enquiry.who})` : ""}`,
       text,
     }),
   });
