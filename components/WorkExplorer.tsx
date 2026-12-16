@@ -17,6 +17,7 @@ export default function WorkExplorer() {
   const pathname = usePathname();
   const [filter, setFilter] = useState<FilterKey>("all");
   const detailRef = useRef<HTMLElement>(null);
+  const indexRef = useRef<HTMLElement>(null);
 
   const visible = projects.filter((p) => inFilter(p, filter));
   const urlId = idFromPath(pathname);
@@ -54,27 +55,29 @@ export default function WorkExplorer() {
           <h1 className="work__h1">{work.title}</h1>
           <p className="work__intro">{work.intro}</p>
         </div>
-        <div role="group" aria-labelledby="filters-label" className="filters">
+        <div className="filters">
           <span id="filters-label" className="filters__label">
             {work.filterLabel}
           </span>
-          {work.filters.map((f) => (
-            <button
-              key={f.key}
-              type="button"
-              className="filter"
-              aria-pressed={filter === f.key}
-              onClick={() => pickFilter(f.key)}
-            >
-              {f.label}{" "}
-              <span className="filter__count">{projects.filter((p) => inFilter(p, f.key)).length}</span>
-            </button>
-          ))}
+          <div role="group" aria-labelledby="filters-label" className="filters__row">
+            {work.filters.map((f) => (
+              <button
+                key={f.key}
+                type="button"
+                className="filter"
+                aria-pressed={filter === f.key}
+                onClick={() => pickFilter(f.key)}
+              >
+                {f.label}{" "}
+                <span className="filter__count">{projects.filter((p) => inFilter(p, f.key)).length}</span>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
       <div className="container wgrid">
-        <nav className="windex" aria-label="Projects">
+        <nav className="windex" aria-label="Projects" ref={indexRef}>
           {visible.map((p) => {
             const st = p.status;
             const on = p.id === selected.id;
@@ -105,6 +108,11 @@ export default function WorkExplorer() {
             prev={prev}
             next={next}
             onGo={go}
+            onList={() => {
+              const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              indexRef.current?.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+              indexRef.current?.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus({ preventScroll: true });
+            }}
           />
         </article>
       </div>
@@ -118,12 +126,14 @@ function ProjectDetail({
   prev,
   next,
   onGo,
+  onList,
 }: {
   project: Project;
   position: string;
   prev: Project;
   next: Project;
   onGo: (id: string) => void;
+  onList: () => void;
 }) {
   const st = p.status;
   const meta = (
@@ -202,6 +212,10 @@ function ProjectDetail({
         <button type="button" className="pager__next" onClick={() => onGo(next.id)}>
           {next.name}
           <span aria-hidden="true">→</span>
+        </button>
+        <button type="button" className="pager__list" onClick={onList}>
+          <span aria-hidden="true">↑</span>
+          All projects
         </button>
       </div>
     </div>

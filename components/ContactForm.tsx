@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { connect } from "@/content/site";
 import { checkEnquiry, LIMITS, type Enquiry, type EnquiryErrors } from "@/lib/contact";
 import Arrow from "./Arrow";
@@ -26,6 +26,16 @@ export default function ContactForm() {
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [trap, setTrap] = useState("");
+  const thanksRef = useRef<HTMLDivElement>(null);
+
+  // The thank-you is much shorter than the form; on a phone it would land off screen.
+  useEffect(() => {
+    if (!sent) return;
+    const el = thanksRef.current;
+    if (!el) return;
+    if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start", behavior: "smooth" });
+    el.focus({ preventScroll: true });
+  }, [sent]);
 
   const set = (patch: Partial<Enquiry>) => {
     const next = { ...data, ...patch };
@@ -70,7 +80,7 @@ export default function ContactForm() {
   if (sent) {
     const first = data.name.trim().split(/\s+/)[0] || "friend";
     return (
-      <div role="status" className="thanks">
+      <div role="status" className="thanks" ref={thanksRef} tabIndex={-1}>
         <p className="label">{connect.thanks.label}</p>
         <h2>{connect.thanks.title(first)}</h2>
         <p>{connect.thanks.body(data.email.trim())}</p>

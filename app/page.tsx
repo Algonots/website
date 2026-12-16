@@ -73,7 +73,11 @@ export default function Home() {
               ))}
             </h1>
             <p className="home__lead">{home.lead}</p>
-            <p className="caps">{home.services.join(" · ")}</p>
+            <ul className="caps services" aria-label="What we do">
+              {home.services.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
             <div className="home__actions">
               <Link href={home.primary.href} className="btn-primary">
                 {home.primary.label}

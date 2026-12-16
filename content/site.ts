@@ -11,6 +11,7 @@ export const site = {
     "Algonots is a product studio in India that uses AI at every step. From an idea to a business that scales, we work out what’s worth doing next, make it happen fast, and stay until it pays off.",
   email: "akshaya@algonots.com",
   phone: { display: "+91 94961 38219", href: "tel:+919496138219" },
+  whatsapp: "https://wa.me/919496138219",
 };
 
 export const copyright = `© ${new Date().getFullYear()} Algonots · Product studio · India`;
